@@ -9,12 +9,16 @@ import {
 } from 'lucide-react';
 
 const ICONS: Record<string, LucideIcon> = {
+  origins: House,
   childhood: TreePine,
   school: GraduationCap,
   work: BriefcaseBusiness,
+  relationships: House,
   family: House,
   turning: Compass,
-  wisdom: Feather,
+  skills: Feather,
+  present: TreePine,
+  legacy: Feather,
 };
 
 interface ChapterIconProps {

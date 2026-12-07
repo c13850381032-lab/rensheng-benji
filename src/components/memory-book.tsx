@@ -18,11 +18,12 @@ import { getChapter, type Story } from '@/lib/life-book';
 
 interface MemoryBookProps {
   stories: Story[];
+  displayName: string;
   onBack: () => void;
   onAdd: () => void;
 }
 
-export function MemoryBook({ stories, onBack, onAdd }: MemoryBookProps) {
+export function MemoryBook({ stories, displayName, onBack, onAdd }: MemoryBookProps) {
   const [page, setPage] = useState(0);
   const currentStory = page > 0 ? stories[page - 1] : null;
   const currentChapter = currentStory ? getChapter(currentStory.chapterId) : null;
@@ -41,7 +42,7 @@ export function MemoryBook({ stories, onBack, onAdd }: MemoryBookProps) {
 
       <header className="book-view__header no-print">
         <span className="eyebrow">岁月有痕，故事有声</span>
-        <h1>林秀英的人生纪念册</h1>
+        <h1>{displayName.trim() ? `${displayName}的` : ''}人生纪念册</h1>
         <p>每一页，都是留给家人的一份礼物。</p>
       </header>
 
@@ -60,9 +61,9 @@ export function MemoryBook({ stories, onBack, onAdd }: MemoryBookProps) {
                 <div className="book-cover__border">
                   <div className="book-cover__mark"><Feather aria-hidden="true" /></div>
                   <span className="book-cover__kicker">THE BOOK OF LIFE</span>
-                  <h2>人生之书</h2>
+                  <h2>人生本记</h2>
                   <div className="book-cover__line"><span /> <i>❧</i> <span /></div>
-                  <p>林秀英 · 岁月口述集</p>
+                  <p>{displayName.trim() ? `${displayName} · ` : ''}岁月口述集</p>
                   <blockquote>“平凡的一生，也有值得被记住的光。”</blockquote>
                   <div className="book-cover__footer">
                     <span>家人共同珍藏</span>
@@ -116,7 +117,7 @@ export function MemoryBook({ stories, onBack, onAdd }: MemoryBookProps) {
                     <AudioPlayer audioId={currentStory.audioId} duration={currentStory.duration} compact />
                   ) : null}
                   <footer className="book-story-footer">
-                    <span>林秀英 · 人生口述</span>
+                    <span>{displayName.trim() ? `${displayName} · ` : ''}人生口述</span>
                     <span>— {page} —</span>
                   </footer>
                 </div>
@@ -155,8 +156,8 @@ export function MemoryBook({ stories, onBack, onAdd }: MemoryBookProps) {
         <section className="print-cover">
           <Feather aria-hidden="true" />
           <span>THE BOOK OF LIFE</span>
-          <h1>人生之书</h1>
-          <p>林秀英 · 岁月口述集</p>
+          <h1>人生本记</h1>
+          <p>{displayName.trim() ? `${displayName} · ` : ''}岁月口述集</p>
           <blockquote>平凡的一生，也有值得被记住的光。</blockquote>
         </section>
         {stories.map((story, index) => {
@@ -167,7 +168,7 @@ export function MemoryBook({ stories, onBack, onAdd }: MemoryBookProps) {
               <h1>{story.title}</h1>
               {story.photo ? <Image src={story.photo} alt={story.title} width={600} height={400} unoptimized /> : null}
               <p>{story.content || '这段故事以原声口述珍藏。'}</p>
-              <footer><span>林秀英 · 人生口述</span><span>{index + 1}</span></footer>
+              <footer><span>{displayName.trim() ? `${displayName} · ` : ''}人生口述</span><span>{index + 1}</span></footer>
             </section>
           );
         })}

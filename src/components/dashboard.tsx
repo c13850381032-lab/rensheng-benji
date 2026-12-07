@@ -17,6 +17,7 @@ import { CHAPTERS, PROMPTS, type Story, type ViewKey } from '@/lib/life-book';
 
 interface DashboardProps {
   stories: Story[];
+  displayName: string;
   promptIndex: number;
   onPromptChange: () => void;
   onRecord: (chapterId?: string) => void;
@@ -27,6 +28,7 @@ interface DashboardProps {
 
 export function Dashboard({
   stories,
+  displayName,
   promptIndex,
   onPromptChange,
   onRecord,
@@ -44,7 +46,7 @@ export function Dashboard({
     <div className="dashboard view-enter">
       <section className="dashboard-hero">
         <div className="dashboard-hero__copy">
-          <div className="welcome-label"><span /> 今天，也想听听您的故事</div>
+          <div className="welcome-label"><span /> {displayName ? `${displayName}，今天也想听听您的故事` : '今天，也想听听您的故事'}</div>
           <h1>您的故事，<br />值得被<span>温柔珍藏。</span></h1>
           <p>从一个问题开始，聊聊那些难忘的人与事。<br />不必着急，我们慢慢说，细细听。</p>
           <div className="hero-actions">
@@ -56,8 +58,8 @@ export function Dashboard({
         <div className="dashboard-hero__keepsake">
           <div className="keepsake-card">
             <span className="keepsake-card__label">MY LIFE STORIES</span>
-            <div className="keepsake-card__monogram">林</div>
-            <h2>林秀英的<br />人生之书</h2>
+            <div className="keepsake-card__monogram">{displayName.trim().slice(0, 1) || '记'}</div>
+            <h2>人生本记</h2>
             <div className="keepsake-card__ornament"><span /> ❧ <span /></div>
             <p>把岁月的微光，<br />留给最爱的人。</p>
             <footer><span>始于此刻</span><span>家人珍藏</span></footer>
@@ -100,7 +102,7 @@ export function Dashboard({
       <section className="chapter-preview">
         <div className="section-heading">
           <div><span className="eyebrow">CHAPTERS OF LIFE</span><h2>沿着时光，慢慢往回走</h2></div>
-          <span className="chapter-progress">已走过 {chapterCount} / {CHAPTERS.length} 个章节</span>
+          <span className="chapter-progress">已讲述 {chapterCount} 个章节 · 共 {CHAPTERS.length} 章</span>
         </div>
         <div className="chapter-preview__grid">
           {CHAPTERS.map((chapter) => {

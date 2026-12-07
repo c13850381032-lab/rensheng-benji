@@ -64,24 +64,32 @@
 - 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
 - Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
 
-## 人生之书：业务结构
+## 人生本记：业务结构
 
-- `src/components/life-book-app.tsx`：应用外壳、导航、本地故事状态、字号偏好与帮助弹窗。
-- `src/components/dashboard.tsx`：首页、每日口述问题、最近故事与章节入口。
-- `src/components/chapters-view.tsx`：六个人生章节及对应引导问题。
+- `src/components/life-book-app.tsx`：应用外壳、十章导航、已确认故事状态、称呼设置与核对页会话。
+- `src/components/dashboard.tsx`：首页、口述问题、最近故事与十章入口；不得加入人生完成率。
+- `src/components/chapters-view.tsx`：十章及每章四个预设引导问题。
 - `src/components/stories-view.tsx`：故事搜索、章节筛选、编辑与删除。
-- `src/components/story-dialog.tsx`：真实 MediaRecorder 录音、文字整理、照片压缩与保存。
+- `src/components/story-dialog.tsx`：访谈对话、真实 MediaRecorder 录音、换题跳过、整理请求与四轮/250 字温和提示。
+- `src/components/story-review.tsx`：宽屏左右分栏核对页；左侧编辑与只读原话，右侧三步结果、实体、保真度及待确认清单。
+- `src/components/settings-view.tsx`：可选称呼与主动载入两篇示范故事。
 - `src/components/memory-book.tsx`：纪念册翻页、原声播放及独立打印书页。
-- `src/lib/life-book.ts`：章节、引导问题、示例故事与共享类型。
-- `src/lib/audio-storage.ts`：录音 Blob 的 IndexedDB 持久化。
-- `DESIGN.md`：长辈友好、温暖书籍感的长期设计规范，修改 UI 前必须先阅读。
+- `src/lib/life-book.ts`：十章、引导问题、AI 处理结果类型与主动载入的示范故事。
+- `src/lib/audio-storage.ts`：录音 Blob 的 IndexedDB 持久化；`src/lib/photo.ts` 负责照片压缩。
+- `src/server/llm.ts`：扣子内置 LLM SDK 的流式调用、JSON 解析与类型收窄。
+- `src/app/api/guide/route.ts`：真实访谈追问接口，temperature=0.4，失败时返回下一道预设题。
+- `src/app/api/story/route.ts`：显式串行 IE（0.1）→ 初稿（0.2）→ Verifier（0.1），异常时返回原话汇集。
+- `DESIGN.md`：长辈友好、温暖书籍感与 AI 核对体验的长期设计规范，修改 UI 前必须先阅读。
 
 ## 数据与隐私边界
 
-- 当前是纯前端本地原型，无 API 路由、云同步、AI 转写或账号系统。
-- 故事元数据、文字和压缩照片存储于 `localStorage` 的 `life-book-stories-v1`；录音存储于 IndexedDB 的 `life-book-audio`。
-- 示例故事用于首次体验，新增和编辑内容来自真实用户操作。不得伪造录音、转写或云端保存成功状态。
+- 故事元数据、编辑文字和压缩照片存储于 `localStorage` 的 `life-book-stories-v2`；录音存储于 IndexedDB 的 `life-book-audio`。
+- 默认人物称呼与故事均为空。两篇示范故事只能在设置中由用户主动载入，不得恢复为默认内容。
+- 原始讲述只由 `role=user` 的回答汇集，编辑正文不得覆盖原始讲述；访谈员提问不能进入事实来源。
+- 未点击“确认并珍藏”的 AI 初稿不得进入故事库或纪念册。
+- LLM 必须经后端真实调用，禁止 Mock 模型结果；异常时只能回退到预设问题或用户原话，不得伪造整理与核查成功。
 - 照片在客户端压缩为 JPEG Data URL；大量照片可能触及浏览器存储上限，应保留明确错误提示。
+- 当前无云同步、账号系统或自动语音转写，录音仅作为原声附件保存。
 
 ## 验证命令
 
@@ -89,4 +97,5 @@
 - ESLint：`pnpm lint --quiet`
 - CSS：`pnpm lint:style`
 - 生产构建：`pnpm build`
-- 当前无后端接口，无需接口冒烟测试。录音功能需在支持 MediaRecorder 的浏览器中授权麦克风后进行端侧验证。
+- 必须对 `POST /api/guide` 与 `POST /api/story` 逐一执行真实接口冒烟测试，并核对业务字段而非仅看 HTTP 200。
+- 录音功能需在支持 MediaRecorder 的浏览器中授权麦克风后进行端侧验证。

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: '人生之书｜把岁月，慢慢说给你听',
-  description: '面向长辈的温和口述史整理与人生纪念册。录下故事、整理回忆，把一生的微光留给最爱的人。',
-  keywords: ['口述史', '人生纪念册', '家庭回忆', '长辈', '人生故事'],
+  title: '人生本记｜把岁月，慢慢说给你听',
+  description: '温和记录、忠实整理并珍藏长辈口述的人生故事。',
+  keywords: ['口述史', '人生纪念册', '家庭回忆', '长辈', '人生本记'],
 };
 
 export default function RootLayout({

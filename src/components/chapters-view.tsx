@@ -38,7 +38,9 @@ export function ChaptersView({ stories, selectedChapter, onSelect, onRecord, onS
                 <p>{chapter.description}</p>
                 {isSelected ? (
                   <div className="chapter-row__expanded">
-                    <blockquote>“{chapter.prompt}”</blockquote>
+                    <ol className="chapter-question-list">
+                      {chapter.prompts.map((question) => <li key={question}>{question}</li>)}
+                    </ol>
                     <div>
                       <Button className="primary-button" onClick={(event) => { event.stopPropagation(); onRecord(chapter.id); }}><Mic /> 讲这一段</Button>
                       {chapterStories.length ? <Button variant="outline" onClick={(event) => { event.stopPropagation(); onShowStories(chapter.id); }}>查看 {chapterStories.length} 段故事 <ArrowRight /></Button> : null}

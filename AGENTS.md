@@ -63,3 +63,30 @@
 
 - 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
 - Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+
+## 人生之书：业务结构
+
+- `src/components/life-book-app.tsx`：应用外壳、导航、本地故事状态、字号偏好与帮助弹窗。
+- `src/components/dashboard.tsx`：首页、每日口述问题、最近故事与章节入口。
+- `src/components/chapters-view.tsx`：六个人生章节及对应引导问题。
+- `src/components/stories-view.tsx`：故事搜索、章节筛选、编辑与删除。
+- `src/components/story-dialog.tsx`：真实 MediaRecorder 录音、文字整理、照片压缩与保存。
+- `src/components/memory-book.tsx`：纪念册翻页、原声播放及独立打印书页。
+- `src/lib/life-book.ts`：章节、引导问题、示例故事与共享类型。
+- `src/lib/audio-storage.ts`：录音 Blob 的 IndexedDB 持久化。
+- `DESIGN.md`：长辈友好、温暖书籍感的长期设计规范，修改 UI 前必须先阅读。
+
+## 数据与隐私边界
+
+- 当前是纯前端本地原型，无 API 路由、云同步、AI 转写或账号系统。
+- 故事元数据、文字和压缩照片存储于 `localStorage` 的 `life-book-stories-v1`；录音存储于 IndexedDB 的 `life-book-audio`。
+- 示例故事用于首次体验，新增和编辑内容来自真实用户操作。不得伪造录音、转写或云端保存成功状态。
+- 照片在客户端压缩为 JPEG Data URL；大量照片可能触及浏览器存储上限，应保留明确错误提示。
+
+## 验证命令
+
+- 类型检查：`pnpm ts-check`
+- ESLint：`pnpm lint --quiet`
+- CSS：`pnpm lint:style`
+- 生产构建：`pnpm build`
+- 当前无后端接口，无需接口冒烟测试。录音功能需在支持 MediaRecorder 的浏览器中授权麦克风后进行端侧验证。
